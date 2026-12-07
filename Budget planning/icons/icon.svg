@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Full-bleed warm MUJI paper background (iOS applies the squircle mask) -->
+  <rect width="512" height="512" fill="#F6F4EF" />
+
+  <!-- Subtle outer stationery frame -->
+  <rect x="36" y="36" width="440" height="440" rx="64" fill="none" stroke="#E5E0D7" stroke-width="4" />
+
+  <!-- Minimalist 3-slice MUJI pie chart (center 256, 256, radius 142) -->
+  <!-- Slice 1: Enji Crimson (0° to 115°) -->
+  <path
+    d="M 256 256 L 256 114 A 142 142 0 0 1 384.696 316.012 Z"
+    fill="#7F0019"
+    stroke="#F6F4EF"
+    stroke-width="10"
+    stroke-linejoin="round"
+  />
+  <!-- Slice 2: Slate Stone (115° to 255°) -->
+  <path
+    d="M 256 256 L 384.696 316.012 A 142 142 0 0 1 118.838 292.752 Z"
+    fill="#5E6A6E"
+    stroke="#F6F4EF"
+    stroke-width="10"
+    stroke-linejoin="round"
+  />
+  <!-- Slice 3: Unbleached Kraft (255° to 360°) -->
+  <path
+    d="M 256 256 L 118.838 292.752 A 142 142 0 0 1 256 114 Z"
+    fill="#C4A484"
+    stroke="#F6F4EF"
+    stroke-width="10"
+    stroke-linejoin="round"
+  />
+</svg>

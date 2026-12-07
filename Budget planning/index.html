@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Budget Planning — Minimalist Tracker</title>
+
+  <!-- iOS Home Screen & PWA App Icon -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Budget" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,500;6..12,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-left">
+        <span class="muji-mark" aria-hidden="true"></span>
+        <div>
+          <h1 class="site-title">Budget Planning</h1>
+          <p class="site-subtitle">Monthly subscription ledger</p>
+        </div>
+      </div>
+
+      <div class="masthead-right">
+        <label class="currency-control" for="currencySelect">
+          <span class="control-label">Currency</span>
+          <select id="currencySelect" aria-label="Currency">
+            <option value="$">USD ($)</option>
+            <option value="RM ">MYR (RM)</option>
+            <option value="S$">SGD (S$)</option>
+            <option value="¥">JPY (¥)</option>
+            <option value="€">EUR (€)</option>
+            <option value="£">GBP (£)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <!-- 1. Top Summary Card: Pie Chart + Total Value Below -->
+      <section class="card summary-card" aria-labelledby="summaryHeading">
+        <div class="card-header">
+          <div>
+            <h2 id="summaryHeading" class="card-title">Budget Summary</h2>
+            <p class="card-caption">Proportional breakdown of your entries</p>
+          </div>
+          <span id="entryCountBadge" class="meta-pill">0 items</span>
+        </div>
+
+        <div class="chart-stage">
+          <div class="pie-wrapper">
+            <svg
+              id="pieChart"
+              class="pie-svg"
+              viewBox="0 0 240 240"
+              role="img"
+              aria-label="Budget allocation pie chart"
+            ></svg>
+            <div id="chartTooltip" class="chart-tooltip" role="status" aria-live="polite" hidden></div>
+          </div>
+
+          <ul id="chartLegend" class="chart-legend" aria-label="Chart legend"></ul>
+        </div>
+
+        <div class="total-block">
+          <span class="total-label">Total Monthly Budget</span>
+          <div id="totalValue" class="total-amount">$0.00</div>
+          <p id="annualEstimate" class="total-sub">Estimated $0.00 / year</p>
+        </div>
+      </section>
+
+      <!-- 2. Entry Data Card: Add Subscription + Ledger List -->
+      <section class="card entry-card" aria-labelledby="entriesHeading">
+        <div class="card-header">
+          <div>
+            <h2 id="entriesHeading" class="card-title">Subscription Entries</h2>
+            <p class="card-caption">Key in each subscription name and its monthly value</p>
+          </div>
+          <button type="button" id="clearAllBtn" class="text-btn" hidden>Clear all</button>
+        </div>
+
+        <form id="entryForm" class="entry-form" novalidate>
+          <div class="field field-name">
+            <label for="subName">Subscription Name</label>
+            <input
+              type="text"
+              id="subName"
+              name="subName"
+              placeholder="e.g. Spotify, iCloud+, Gym"
+              autocomplete="off"
+              maxlength="60"
+              required
+            />
+          </div>
+
+          <div class="field field-value">
+            <label for="subValue">Value</label>
+            <div class="input-with-prefix">
+              <span id="inputCurrencyPrefix" class="currency-prefix">$</span>
+              <input
+                type="number"
+                id="subValue"
+                name="subValue"
+                placeholder="0.00"
+                step="0.01"
+                min="0.01"
+                inputmode="decimal"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="add-btn" id="addEntryBtn">
+            <span class="plus-icon" aria-hidden="true">+</span>
+            <span>Add</span>
+          </button>
+        </form>
+
+        <p id="formError" class="form-error" role="alert" hidden></p>
+
+        <div class="entries-container">
+          <div class="entries-head" id="entriesHead" hidden>
+            <span>Subscription</span>
+            <span class="col-right">Share</span>
+            <span class="col-right">Value</span>
+            <span class="col-action" aria-hidden="true"></span>
+          </div>
+
+          <ul id="entriesList" class="entries-list" aria-label="Subscription entries"></ul>
+
+          <div id="emptyState" class="empty-state" hidden>
+            <p class="empty-title">No subscriptions recorded yet</p>
+            <p class="empty-note">Add your first subscription above to populate the pie chart and total.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
